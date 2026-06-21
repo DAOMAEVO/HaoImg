@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>HaoImg</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>preview</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Compile Remove="HaoImgLauncher\**\*.cs" />
+    <None Remove="HaoImgLauncher\**\*" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="WinRT.Runtime">
+      <HintPath>Runtime\WinRT.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.WinUI">
+      <HintPath>Runtime\Microsoft.WinUI.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Windows.SDK.NET">
+      <HintPath>Runtime\Microsoft.Windows.SDK.NET.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.InteractiveExperiences.Projection">
+      <HintPath>Runtime\Microsoft.InteractiveExperiences.Projection.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.ProtectedData">
+      <HintPath>Runtime\System.Security.Cryptography.ProtectedData.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Runtime\*.dll;Runtime\*.winmd;Runtime\*.pri;Runtime\*.png;Runtime\*.exe;Runtime\workloads*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>%(Filename)%(Extension)</Link>
+    </Content>
+    <Content Include="app.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>Assets\HaoImg.ico</Link>
+    </Content>
+    <Content Include="HaoImg.pri">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>HaoImg.pri</Link>
+    </Content>
+    <Content Include="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>appsettings.json</Link>
+    </Content>
+    <Content Include="Runtime\Assets\LockScreenLogo.scale-200.png;Runtime\Assets\SplashScreen.scale-200.png;Runtime\Assets\Square150x150Logo.scale-200.png;Runtime\Assets\Square44x44Logo.scale-200.png;Runtime\Assets\Square44x44Logo.targetsize-24_altform-unplated.png;Runtime\Assets\StoreLogo.png;Runtime\Assets\Wide310x150Logo.scale-200.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>Assets\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Content>
+    <Content Include="Runtime\Microsoft.UI.Xaml\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>Microsoft.UI.Xaml\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Content>
+    <Content Include="Runtime\NpuDetect\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>NpuDetect\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Content>
+    <Content Include="Runtime\zh-CN\*.mui">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>zh-CN\%(Filename)%(Extension)</Link>
+    </Content>
+  </ItemGroup>
+</Project>
